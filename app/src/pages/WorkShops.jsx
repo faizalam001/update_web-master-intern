@@ -251,13 +251,20 @@ export default function WorkshopsMasterclasses() {
 
   const validateForm = () => {
     const newErrors = {};
-    if (!formData.organizationName.trim()) newErrors.organizationName = "Organization name is required";
-    if (!formData.contactName.trim()) newErrors.contactName = "Contact name is required";
-    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) newErrors.email = "Valid email is required";
-    if (!formData.phone.match(/^[\d\s\-+()]{10,}$/)) newErrors.phone = "Valid phone number is required";
-    if (!formData.workshopType) newErrors.workshopType = "Please select workshop type";
-    if (!formData.participantCount) newErrors.participantCount = "Please specify participant count";
-    if (!formData.preferredFormat) newErrors.preferredFormat = "Please select preferred format";
+    if (!formData.organizationName.trim())
+      newErrors.organizationName = "Organization name is required";
+    if (!formData.contactName.trim())
+      newErrors.contactName = "Contact name is required";
+    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
+      newErrors.email = "Valid email is required";
+    if (!formData.phone.match(/^[\d\s\-+()]{10,}$/))
+      newErrors.phone = "Valid phone number is required";
+    if (!formData.workshopType)
+      newErrors.workshopType = "Please select workshop type";
+    if (!formData.participantCount)
+      newErrors.participantCount = "Please specify participant count";
+    if (!formData.preferredFormat)
+      newErrors.preferredFormat = "Please select preferred format";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -294,7 +301,9 @@ export default function WorkshopsMasterclasses() {
         });
         setTimeout(() => setFormStatus(""), 5000);
       } else setFormStatus("error");
-    } catch { setFormStatus("error"); }
+    } catch {
+      setFormStatus("error");
+    }
   };
 
   useEffect(() => {
@@ -436,28 +445,52 @@ export default function WorkshopsMasterclasses() {
             {/* Subheadline */}
             <p className="text-2xl md:text-3xl text-white/90 max-w-3xl mx-auto leading-relaxed slide-in-right font-light">
               World-class workshops and masterclasses that drive
-              <span className="font-bold text-gradient">measurable results</span>
+              <span className="font-bold text-gradient">
+                measurable results
+              </span>
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 bounce-in" style={{ animationDelay: '0.6s' }}>
-              <a href="#request"
+            <div
+              className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 bounce-in"
+              style={{ animationDelay: "0.6s" }}
+            >
+              <a
+                href="#request"
                 className="group relative px-10 py-6 rounded-full font-bold text-xl text-gray-900 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-110"
-                style={{ background: colors.accent }}>
+                style={{ background: colors.accent }}
+              >
                 <span className="relative z-10 flex items-center gap-3">
                   Book a Workshop
-                  <svg className="w-6 h-6 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  <svg
+                    className="w-6 h-6 group-hover:translate-x-2 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={3}
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    />
                   </svg>
                 </span>
-                <div className="pulse-ring absolute inset-0 rounded-full" style={{ background: colors.accent }}></div>
+                <div
+                  className="pulse-ring absolute inset-0 rounded-full"
+                  style={{ background: colors.accent }}
+                ></div>
               </a>
-              
-              <a href="#formats"
+
+              <a
+                href="#formats"
                 className="px-10 py-6 rounded-full font-bold text-xl text-white border-2 backdrop-blur-sm transition-all duration-500 hover:bg-white hover:scale-110"
                 style={{ borderColor: colors.primary }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.primary}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'white'}>
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.color = colors.primary)
+                }
+                onMouseLeave={(e) => (e.currentTarget.style.color = "white")}
+              >
                 Explore Options
               </a>
             </div>
@@ -512,7 +545,9 @@ export default function WorkshopsMasterclasses() {
                       suffix={i === 2 ? "%" : "+"}
                     />
                   </div>
-                  <div className="text-white/80 text-sm font-semibold">{stat.label}</div>
+                  <div className="text-white/80 text-sm font-semibold">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
@@ -521,9 +556,21 @@ export default function WorkshopsMasterclasses() {
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce">
-          <span className="text-white/60 text-sm font-semibold">Scroll to Explore</span>
-          <svg className="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          <span className="text-white/60 text-sm font-semibold">
+            Scroll to Explore
+          </span>
+          <svg
+            className="w-6 h-6 text-white/60"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
           </svg>
         </div>
       </section>
@@ -582,8 +629,10 @@ export default function WorkshopsMasterclasses() {
                       ></div>
                     </div>
 
-                    <h3 className="text-3xl font-black mb-4 transition-colors duration-500"
-                      style={{ color: useCase.color }}>
+                    <h3
+                      className="text-3xl font-black mb-4 transition-colors duration-500"
+                      style={{ color: useCase.color }}
+                    >
                       {useCase.title}
                     </h3>
 
@@ -592,21 +641,34 @@ export default function WorkshopsMasterclasses() {
                     </p>
 
                     {/* Stats Row */}
-                    <div className="flex items-center gap-8 pt-6 border-t-2"
-                      style={{ borderColor: `${useCase.color}20` }}>
+                    <div
+                      className="flex items-center gap-8 pt-6 border-t-2"
+                      style={{ borderColor: `${useCase.color}20` }}
+                    >
                       <div>
-                        <div className="text-3xl font-black" style={{ color: useCase.color }}>
+                        <div
+                          className="text-3xl font-black"
+                          style={{ color: useCase.color }}
+                        >
                           {useCase.stats.workshops}
                         </div>
-                        <div className="text-sm text-gray-600 font-semibold">Workshops</div>
+                        <div className="text-sm text-gray-600 font-semibold">
+                          Workshops
+                        </div>
                       </div>
                       <div
                         className="w-px h-12"
                         style={{ background: `${useCase.color}30` }}
                       ></div>
                       <div>
-                        <div className="text-3xl font-black" style={{ color: useCase.color }}>
-                          {useCase.stats.students || useCase.stats.teams || useCase.stats.graduates || useCase.stats.members}
+                        <div
+                          className="text-3xl font-black"
+                          style={{ color: useCase.color }}
+                        >
+                          {useCase.stats.students ||
+                            useCase.stats.teams ||
+                            useCase.stats.graduates ||
+                            useCase.stats.members}
                         </div>
                         <div className="text-sm text-gray-600 font-semibold">
                           {Object.keys(useCase.stats)[1]
@@ -650,7 +712,8 @@ export default function WorkshopsMasterclasses() {
                 Choose Your <span style={{ color: colors.accent }}>Format</span>
               </h2>
               <p className="text-2xl text-white/80 max-w-3xl mx-auto">
-                Flexible delivery options designed for maximum impact and engagement
+                Flexible delivery options designed for maximum impact and
+                engagement
               </p>
             </div>
 
@@ -726,7 +789,10 @@ export default function WorkshopsMasterclasses() {
 
                     {/* Right - Details */}
                     <div className="text-white space-y-8">
-                      <h3 className="text-5xl font-black" style={{ color: format.color }}>
+                      <h3
+                        className="text-5xl font-black"
+                        style={{ color: format.color }}
+                      >
                         {format.title}
                       </h3>
                       <p className="text-2xl text-white/90 leading-relaxed">
@@ -745,7 +811,9 @@ export default function WorkshopsMasterclasses() {
                               className="w-2 h-2 rounded-full"
                               style={{ background: format.color }}
                             ></div>
-                            <span className="text-white/90 font-semibold">{feature}</span>
+                            <span className="text-white/90 font-semibold">
+                              {feature}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -756,8 +824,13 @@ export default function WorkshopsMasterclasses() {
                           className="p-4 rounded-xl backdrop-blur-sm"
                           style={{ background: "rgba(255, 255, 255, 0.1)" }}
                         >
-                          <div className="text-sm text-white/60 mb-1">Duration</div>
-                          <div className="text-xl font-bold" style={{ color: format.color }}>
+                          <div className="text-sm text-white/60 mb-1">
+                            Duration
+                          </div>
+                          <div
+                            className="text-xl font-bold"
+                            style={{ color: format.color }}
+                          >
                             {format.duration}
                           </div>
                         </div>
@@ -765,8 +838,13 @@ export default function WorkshopsMasterclasses() {
                           className="p-4 rounded-xl backdrop-blur-sm"
                           style={{ background: "rgba(255, 255, 255, 0.1)" }}
                         >
-                          <div className="text-sm text-white/60 mb-1">Ideal For</div>
-                          <div className="text-xl font-bold" style={{ color: format.color }}>
+                          <div className="text-sm text-white/60 mb-1">
+                            Ideal For
+                          </div>
+                          <div
+                            className="text-xl font-bold"
+                            style={{ color: format.color }}
+                          >
                             {format.ideal}
                           </div>
                         </div>
@@ -824,14 +902,22 @@ export default function WorkshopsMasterclasses() {
                         className="text-right p-4 rounded-2xl"
                         style={{ background: `${point.color}20` }}
                       >
-                        <div className="text-4xl font-black" style={{ color: point.color }}>
+                        <div
+                          className="text-4xl font-black"
+                          style={{ color: point.color }}
+                        >
                           {point.metric}
                         </div>
-                        <div className="text-xs font-bold text-gray-600 mt-1">{point.label}</div>
+                        <div className="text-xs font-bold text-gray-600 mt-1">
+                          {point.label}
+                        </div>
                       </div>
                     </div>
 
-                    <h3 className="text-2xl font-black mb-4" style={{ color: point.color }}>
+                    <h3
+                      className="text-2xl font-black mb-4"
+                      style={{ color: point.color }}
+                    >
                       {point.title}
                     </h3>
                     <p className="text-gray-700 leading-relaxed">
@@ -900,7 +986,8 @@ export default function WorkshopsMasterclasses() {
                   Together
                 </h2>
                 <p className="text-2xl text-white/90 leading-relaxed">
-                  Tell us about your goals and we'll design a workshop experience that exceeds expectations.
+                  Tell us about your goals and we'll design a workshop
+                  experience that exceeds expectations.
                 </p>
 
                 {/* Trust Indicators */}
@@ -1041,8 +1128,12 @@ export default function WorkshopsMasterclasses() {
                           }`}
                         >
                           <option value="">Select type</option>
-                          <option value="Career Development">Career Development</option>
-                          <option value="Technical Skills">Technical Skills</option>
+                          <option value="Career Development">
+                            Career Development
+                          </option>
+                          <option value="Technical Skills">
+                            Technical Skills
+                          </option>
                           <option value="Leadership">Leadership</option>
                           <option value="Communication">Communication</option>
                           <option value="Custom">Custom</option>
@@ -1153,7 +1244,8 @@ export default function WorkshopsMasterclasses() {
                           color: colors.green,
                         }}
                       >
-                        <span>✓</span> Request sent! We'll contact you within 24 hours.
+                        <span>✓</span> Request sent! We'll contact you within 24
+                        hours.
                       </div>
                     )}
 
@@ -1185,7 +1277,8 @@ export default function WorkshopsMasterclasses() {
               Your Team?
             </h2>
             <p className="text-2xl text-white/80">
-              Join 500+ organizations that have transformed their teams with our workshops
+              Join 500+ organizations that have transformed their teams with our
+              workshops
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center pt-8">
               <a
@@ -1199,8 +1292,11 @@ export default function WorkshopsMasterclasses() {
                 href="mailto:workshops@company.com"
                 className="px-12 py-6 rounded-full font-bold text-2xl text-white border-2 backdrop-blur-sm transition-all duration-500 hover:scale-110 hover:bg-white"
                 style={{ borderColor: colors.primary }}
-                onMouseEnter={(e) => e.currentTarget.style.color = colors.primary}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'white'}>
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.color = colors.primary)
+                }
+                onMouseLeave={(e) => (e.currentTarget.style.color = "white")}
+              >
                 Contact Us
               </a>
             </div>
