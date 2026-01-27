@@ -1,146 +1,165 @@
 import { useState, useEffect } from "react";
-import { Sparkles, Users, Clock, Target, Award, CheckCircle, Send, Zap, BookOpen, Code, Briefcase, Brain, TrendingUp, Globe } from "lucide-react";
+import {
+  Sparkles,
+  Users,
+  Clock,
+  Target,
+  Award,
+  CheckCircle,
+  Send,
+  Zap,
+  BookOpen,
+  Code,
+  Briefcase,
+  Brain,
+  TrendingUp,
+  Globe,
+} from "lucide-react";
 
 export default function App() {
   const [isHeroVisible, setIsHeroVisible] = useState(false);
   const [isCustomizeVisible, setIsCustomizeVisible] = useState(false);
-  const [activeTab, setActiveTab] = useState('field');
+  const [activeTab, setActiveTab] = useState("field");
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    teamSize: '',
-    field: '',
-    format: '',
-    duration: '',
-    message: ''
+    name: "",
+    email: "",
+    company: "",
+    teamSize: "",
+    field: "",
+    format: "",
+    duration: "",
+    message: "",
   });
 
   useEffect(() => {
     setIsHeroVisible(true);
-
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(entry => {
-          if (entry.target.id === 'customize' && entry.isIntersecting) {
+        entries.forEach((entry) => {
+          if (entry.target.id === "customize" && entry.isIntersecting) {
             setIsCustomizeVisible(true);
           }
         });
       },
       { threshold: 0.1 }
     );
-
-    const customizeElement = document.getElementById('customize');
+    const customizeElement = document.getElementById("customize");
     if (customizeElement) observer.observe(customizeElement);
-
     return () => observer.disconnect();
   }, []);
 
+  const handleTab = (tab) => setActiveTab(tab);
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert('Thank you for your interest! We will contact you soon.');
-    setFormData({ name: '', email: '', company: '', teamSize: '', field: '', format: '', duration: '', message: '' });
-  };
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    alert("Thank you for your interest! We will contact you soon.");
+    setFormData({
+      name: "",
+      email: "",
+      company: "",
+      teamSize: "",
+      field: "",
+      format: "",
+      duration: "",
+      message: "",
+    });
   };
 
   const options = {
     field: [
-      { icon: Code, title: 'Technology & IT', desc: 'Software development, cybersecurity, data science', color: 'from-blue-500 to-cyan-500' },
-      { icon: Briefcase, title: 'Business & Management', desc: 'Leadership, project management, strategy', color: 'from-purple-500 to-pink-500' },
-      { icon: Brain, title: 'Soft Skills', desc: 'Communication, teamwork, problem-solving', color: 'from-green-500 to-teal-500' },
-      { icon: TrendingUp, title: 'Industry-Specific', desc: 'Finance, healthcare, manufacturing', color: 'from-orange-500 to-red-500' }
+      { icon: Code, title: "Technology & IT", desc: "Software development, cybersecurity, data science", color: "from-blue-500 to-cyan-500" },
+      { icon: Briefcase, title: "Business & Management", desc: "Leadership, project management, strategy", color: "from-purple-500 to-pink-500" },
+      { icon: Brain, title: "Soft Skills", desc: "Communication, teamwork, problem-solving", color: "from-green-500 to-teal-500" },
+      { icon: TrendingUp, title: "Industry-Specific", desc: "Finance, healthcare, manufacturing", color: "from-orange-500 to-red-500" },
     ],
     format: [
-      { icon: Users, title: 'In-Person', desc: 'On-site training at your location', color: 'from-indigo-500 to-blue-500' },
-      { icon: Globe, title: 'Virtual', desc: 'Live online interactive sessions', color: 'from-cyan-500 to-teal-500' },
-      { icon: BookOpen, title: 'Hybrid', desc: 'Blend of online and in-person', color: 'from-violet-500 to-purple-500' },
-      { icon: Target, title: 'Self-Paced', desc: 'Flexible learning modules', color: 'from-pink-500 to-rose-500' }
+      { icon: Users, title: "In-Person", desc: "On-site training at your location", color: "from-indigo-500 to-blue-500" },
+      { icon: Globe, title: "Virtual", desc: "Live online interactive sessions", color: "from-cyan-500 to-teal-500" },
+      { icon: BookOpen, title: "Hybrid", desc: "Blend of online and in-person", color: "from-violet-500 to-purple-500" },
+      { icon: Target, title: "Self-Paced", desc: "Flexible learning modules", color: "from-pink-500 to-rose-500" },
     ],
     duration: [
-      { icon: Zap, title: 'Intensive Bootcamp', desc: '1-2 weeks full immersion', color: 'from-yellow-500 to-orange-500' },
-      { icon: Clock, title: 'Short Course', desc: '4-8 weeks part-time', color: 'from-emerald-500 to-green-500' },
-      { icon: TrendingUp, title: 'Extended Program', desc: '3-6 months comprehensive', color: 'from-blue-500 to-indigo-500' },
-      { icon: Award, title: 'Ongoing Development', desc: 'Continuous learning journey', color: 'from-fuchsia-500 to-purple-500' }
-    ]
+      { icon: Zap, title: "Intensive Bootcamp", desc: "1-2 weeks full immersion", color: "from-yellow-500 to-orange-500" },
+      { icon: Clock, title: "Short Course", desc: "4-8 weeks part-time", color: "from-emerald-500 to-green-500" },
+      { icon: TrendingUp, title: "Extended Program", desc: "3-6 months comprehensive", color: "from-blue-500 to-indigo-500" },
+      { icon: Award, title: "Ongoing Development", desc: "Continuous learning journey", color: "from-fuchsia-500 to-purple-500" },
+    ],
   };
 
   const tabs = [
-    { id: 'field', label: 'Field', icon: Target },
-    { id: 'format', label: 'Format', icon: Users },
-    { id: 'duration', label: 'Duration', icon: Clock }
+    { id: "field", label: "Field", icon: Target },
+    { id: "format", label: "Format", icon: Users },
+    { id: "duration", label: "Duration", icon: Clock },
   ];
 
   const trainingTypes = [
     {
-      title: 'Technical Skills Training',
-      description: 'Master the latest technologies and tools in your industry',
-      features: ['Programming Languages', 'Cloud Computing', 'DevOps & CI/CD', 'Data Analytics'],
-      color: 'from-blue-500 to-cyan-500',
-      icon: Code
+      title: "Technical Skills Training",
+      description: "Master the latest technologies and tools in your industry",
+      features: ["Programming Languages", "Cloud Computing", "DevOps & CI/CD", "Data Analytics"],
+      color: "from-blue-500 to-cyan-500",
+      icon: Code,
     },
     {
-      title: 'Leadership Development',
-      description: 'Build strong leaders who inspire and drive results',
-      features: ['Strategic Thinking', 'Team Management', 'Decision Making', 'Change Management'],
-      color: 'from-purple-500 to-pink-500',
-      icon: Users
+      title: "Leadership Development",
+      description: "Build strong leaders who inspire and drive results",
+      features: ["Strategic Thinking", "Team Management", "Decision Making", "Change Management"],
+      color: "from-purple-500 to-pink-500",
+      icon: Users,
     },
     {
-      title: 'Professional Certification',
-      description: 'Prepare your team for industry-recognized certifications',
-      features: ['Exam Preparation', 'Practice Tests', 'Expert Mentoring', 'Study Materials'],
-      color: 'from-orange-500 to-red-500',
-      icon: Award
+      title: "Professional Certification",
+      description: "Prepare your team for industry-recognized certifications",
+      features: ["Exam Preparation", "Practice Tests", "Expert Mentoring", "Study Materials"],
+      color: "from-orange-500 to-red-500",
+      icon: Award,
     },
     {
-      title: 'Soft Skills Enhancement',
-      description: 'Develop critical interpersonal and communication skills',
-      features: ['Communication', 'Collaboration', 'Problem Solving', 'Emotional Intelligence'],
-      color: 'from-green-500 to-teal-500',
-      icon: Brain
-    }
+      title: "Soft Skills Enhancement",
+      description: "Develop critical interpersonal and communication skills",
+      features: ["Communication", "Collaboration", "Problem Solving", "Emotional Intelligence"],
+      color: "from-green-500 to-teal-500",
+      icon: Brain,
+    },
   ];
 
   const values = [
     {
       icon: Target,
-      title: 'Tailored Content',
-      description: 'Programs designed specifically for your industry and team needs',
-      color: 'from-blue-500 to-blue-600'
+      title: "Tailored Content",
+      description: "Programs designed specifically for your industry and team needs",
+      color: "from-blue-500 to-blue-600",
     },
     {
       icon: Users,
-      title: 'Expert Instructors',
-      description: 'Learn from industry professionals with real-world experience',
-      color: 'from-purple-500 to-purple-600'
+      title: "Expert Instructors",
+      description: "Learn from industry professionals with real-world experience",
+      color: "from-purple-500 to-purple-600",
     },
     {
       icon: Zap,
-      title: 'Flexible Scheduling',
-      description: 'Training that fits your team\'s schedule and availability',
-      color: 'from-orange-500 to-orange-600'
+      title: "Flexible Scheduling",
+      description: "Training that fits your team's schedule and availability",
+      color: "from-orange-500 to-orange-600",
     },
     {
       icon: Award,
-      title: 'Measurable Results',
-      description: 'Track progress and ROI with comprehensive analytics',
-      color: 'from-green-500 to-green-600'
+      title: "Measurable Results",
+      description: "Track progress and ROI with comprehensive analytics",
+      color: "from-green-500 to-green-600",
     },
     {
       icon: Globe,
-      title: 'Global Standards',
-      description: 'Training aligned with international best practices',
-      color: 'from-cyan-500 to-cyan-600'
+      title: "Global Standards",
+      description: "Training aligned with international best practices",
+      color: "from-cyan-500 to-cyan-600",
     },
     {
       icon: TrendingUp,
-      title: 'Continuous Support',
-      description: 'Ongoing assistance and resources after training completion',
-      color: 'from-pink-500 to-pink-600'
-    }
+      title: "Continuous Support",
+      description: "Ongoing assistance and resources after training completion",
+      color: "from-pink-500 to-pink-600",
+    },
   ];
 
   return (
@@ -473,9 +492,12 @@ export default function App() {
             </p>
           </div>
 
-          <div className="p-8 md:p-12 rounded-3xl shadow-2xl bg-white border border-gray-200 transition-all hover:shadow-3xl">
-            <div className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="p-8 md:p-12 rounded-3xl shadow-2xl bg-white border border-gray-200 transition-all hover:shadow-3xl backdrop-blur-xl"
+          >
+            <div className="space-y-8">
+              <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <label className="block mb-2 font-semibold text-gray-700">
                     Full Name *
@@ -485,8 +507,9 @@ export default function App() {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
                     placeholder="John Doe"
+                    required
                   />
                 </div>
                 <div>
@@ -498,13 +521,14 @@ export default function App() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
                     placeholder="john@company.com"
+                    required
                   />
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <label className="block mb-2 font-semibold text-gray-700">
                     Company Name *
@@ -514,8 +538,9 @@ export default function App() {
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
                     placeholder="Your Company"
+                    required
                   />
                 </div>
                 <div>
@@ -526,7 +551,8 @@ export default function App() {
                     name="teamSize"
                     value={formData.teamSize}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
+                    required
                   >
                     <option value="">Select team size</option>
                     <option value="1-10">1-10 people</option>
@@ -537,7 +563,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid md:grid-cols-3 gap-8">
                 <div>
                   <label className="block mb-2 font-semibold text-gray-700">
                     Training Field *
@@ -546,7 +572,8 @@ export default function App() {
                     name="field"
                     value={formData.field}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
+                    required
                   >
                     <option value="">Select field</option>
                     <option value="technology">Technology & IT</option>
@@ -563,7 +590,8 @@ export default function App() {
                     name="format"
                     value={formData.format}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
+                    required
                   >
                     <option value="">Select format</option>
                     <option value="in-person">In-Person</option>
@@ -580,7 +608,8 @@ export default function App() {
                     name="duration"
                     value={formData.duration}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition-all"
+                    className="w-full px-5 py-3 rounded-xl bg-white/80 border border-gray-300 text-gray-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-400/30 outline-none transition-all shadow-sm hover:shadow-md"
+                    required
                   >
                     <option value="">Select duration</option>
                     <option value="1-2-weeks">1-2 Weeks</option>
@@ -613,7 +642,7 @@ export default function App() {
                 <Send className="w-5 h-5" />
               </button>
             </div>
-          </div>
+          </form>
         </div>
       </section>
     </div>

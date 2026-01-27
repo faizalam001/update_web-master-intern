@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from "react";
 
 // Animated Counter Component
-const AnimatedCounter = ({ end, suffix = '' }) => {
+const AnimatedCounter = ({ end, suffix = "" }) => {
   const [count, setCount] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
   const ref = useRef(null);
@@ -26,24 +26,30 @@ const AnimatedCounter = ({ end, suffix = '' }) => {
           return () => clearInterval(timer);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => ref.current && observer.unobserve(ref.current);
   }, [end, hasAnimated]);
 
-  return <span ref={ref}>{count}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
 };
 
 // Animated Section wrapper
-const AnimatedSection = ({ children, delay = 0, className = '' }) => {
+const AnimatedSection = ({ children, delay = 0, className = "" }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach(e => e.isIntersecting && setIsVisible(true)),
-      { threshold: 0.05, rootMargin: '50px 0px 50px 0px' }
+      (entries) =>
+        entries.forEach((e) => e.isIntersecting && setIsVisible(true)),
+      { threshold: 0.05, rootMargin: "50px 0px 50px 0px" },
     );
     const ref = sectionRef.current;
     if (ref) observer.observe(ref);
@@ -51,199 +57,244 @@ const AnimatedSection = ({ children, delay = 0, className = '' }) => {
   }, []);
 
   return (
-    <div ref={sectionRef} className={`transform transition-all duration-1000 ease-out ${className} ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`} style={{ transitionDelay: isVisible ? `${delay}ms` : '0ms' }}>
+    <div
+      ref={sectionRef}
+      className={`transform transition-all duration-1000 ease-out ${className} ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"}`}
+      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
+    >
       {children}
     </div>
   );
 };
 
 export default function WorkshopsMasterclasses() {
-  const colors = { 
-    primary: '#00B8A9', 
-    accent: '#FF8C42', 
-    dark: '#1A4D4D', 
-    blue: '#4A90E2', 
-    green: '#50C878', 
-    pink: '#FF6B9D', 
-    yellow: '#FFB800' 
+  const colors = {
+    primary: "#00B8A9",
+    accent: "#FF8C42",
+    dark: "#1A4D4D",
+    blue: "#4A90E2",
+    green: "#50C878",
+    pink: "#FF6B9D",
+    yellow: "#FFB800",
   };
-  
+
   const [formData, setFormData] = useState({
-    organizationName: '',
-    contactName: '',
-    email: '',
-    phone: '',
-    workshopType: '',
-    participantCount: '',
-    preferredFormat: '',
-    focusAreas: '',
-    objectives: '',
-    timeline: ''
+    organizationName: "",
+    contactName: "",
+    email: "",
+    phone: "",
+    workshopType: "",
+    participantCount: "",
+    preferredFormat: "",
+    focusAreas: "",
+    objectives: "",
+    timeline: "",
   });
-  const [formStatus, setFormStatus] = useState('');
+  const [formStatus, setFormStatus] = useState("");
   const [errors, setErrors] = useState({});
   const [activeFormat, setActiveFormat] = useState(0);
 
   const useCases = [
     {
-      title: 'Universities & Colleges',
-      description: 'Empower students with career-ready skills through interactive workshops on resume writing, interviewing, and professional development.',
-      icon: '🎓',
+      title: "Universities & Colleges",
+      description:
+        "Empower students with career-ready skills through interactive workshops on resume writing, interviewing, and professional development.",
+      icon: "🎓",
       color: colors.primary,
-      stats: { workshops: '200+', students: '15K+' }
+      stats: { workshops: "200+", students: "15K+" },
     },
     {
-      title: 'Corporate Teams',
-      description: 'Upskill your workforce with leadership masterclasses, technical training, and professional communication workshops.',
-      icon: '💼',
+      title: "Corporate Teams",
+      description:
+        "Upskill your workforce with leadership masterclasses, technical training, and professional communication workshops.",
+      icon: "💼",
       color: colors.accent,
-      stats: { workshops: '150+', teams: '500+' }
+      stats: { workshops: "150+", teams: "500+" },
     },
     {
-      title: 'Bootcamps',
-      description: 'Enhance your curriculum with industry-expert sessions on emerging technologies and real-world project implementation.',
-      icon: '🚀',
+      title: "Bootcamps",
+      description:
+        "Enhance your curriculum with industry-expert sessions on emerging technologies and real-world project implementation.",
+      icon: "🚀",
       color: colors.blue,
-      stats: { workshops: '100+', graduates: '8K+' }
+      stats: { workshops: "100+", graduates: "8K+" },
     },
     {
-      title: 'Professional Associations',
-      description: 'Deliver high-value content to members through specialized masterclasses and certification preparation workshops.',
-      icon: '🏆',
+      title: "Professional Associations",
+      description:
+        "Deliver high-value content to members through specialized masterclasses and certification preparation workshops.",
+      icon: "🏆",
       color: colors.green,
-      stats: { workshops: '80+', members: '12K+' }
-    }
+      stats: { workshops: "80+", members: "12K+" },
+    },
   ];
 
   const deliveryFormats = [
     {
-      title: 'In-Person Intensive',
-      description: 'High-energy, hands-on workshops at your location with interactive exercises, live demos, and immediate feedback.',
-      icon: '👥',
+      title: "In-Person Intensive",
+      description:
+        "High-energy, hands-on workshops at your location with interactive exercises, live demos, and immediate feedback.",
+      icon: "👥",
       color: colors.accent,
-      features: ['Full-day immersion', 'Interactive activities', 'Real-time coaching', 'Networking opportunities'],
-      duration: '4-8 hours',
-      ideal: '20-50 people'
+      features: [
+        "Full-day immersion",
+        "Interactive activities",
+        "Real-time coaching",
+        "Networking opportunities",
+      ],
+      duration: "4-8 hours",
+      ideal: "20-50 people",
     },
     {
-      title: 'Live Virtual Sessions',
-      description: 'Engaging online masterclasses with breakout rooms, polls, whiteboards, and collaborative learning experiences.',
-      icon: '🖥️',
+      title: "Live Virtual Sessions",
+      description:
+        "Engaging online masterclasses with breakout rooms, polls, whiteboards, and collaborative learning experiences.",
+      icon: "🖥️",
       color: colors.primary,
-      features: ['Global accessibility', 'Recording provided', 'Digital resources', 'Chat & Q&A'],
-      duration: '2-4 hours',
-      ideal: 'Unlimited'
+      features: [
+        "Global accessibility",
+        "Recording provided",
+        "Digital resources",
+        "Chat & Q&A",
+      ],
+      duration: "2-4 hours",
+      ideal: "Unlimited",
     },
     {
-      title: 'Hybrid Experience',
-      description: 'Combine in-person energy with virtual reach - perfect for distributed teams and multi-location organizations.',
-      icon: '🌐',
+      title: "Hybrid Experience",
+      description:
+        "Combine in-person energy with virtual reach - perfect for distributed teams and multi-location organizations.",
+      icon: "🌐",
       color: colors.blue,
-      features: ['Dual engagement', 'Flexible participation', 'Recorded content', 'Multi-location sync'],
-      duration: 'Custom',
-      ideal: 'Mixed groups'
+      features: [
+        "Dual engagement",
+        "Flexible participation",
+        "Recorded content",
+        "Multi-location sync",
+      ],
+      duration: "Custom",
+      ideal: "Mixed groups",
     },
     {
-      title: 'Multi-Week Series',
-      description: 'Comprehensive learning journey with weekly sessions, assignments, progress tracking, and certificate of completion.',
-      icon: '📚',
+      title: "Multi-Week Series",
+      description:
+        "Comprehensive learning journey with weekly sessions, assignments, progress tracking, and certificate of completion.",
+      icon: "📚",
       color: colors.pink,
-      features: ['Deep learning', 'Progressive curriculum', 'Certification', 'Community building'],
-      duration: '4-12 weeks',
-      ideal: 'Committed learners'
-    }
+      features: [
+        "Deep learning",
+        "Progressive curriculum",
+        "Certification",
+        "Community building",
+      ],
+      duration: "4-12 weeks",
+      ideal: "Committed learners",
+    },
   ];
 
   const valuePoints = [
     {
-      title: 'World-Class Facilitators',
-      description: 'Learn from industry leaders with an average of 15+ years experience at top tech companies, consulting firms, and Fortune 500 organizations.',
-      icon: '⭐',
-      metric: '15+',
-      label: 'Years Avg Experience',
-      color: colors.accent
+      title: "World-Class Facilitators",
+      description:
+        "Learn from industry leaders with an average of 15+ years experience at top tech companies, consulting firms, and Fortune 500 organizations.",
+      icon: "⭐",
+      metric: "15+",
+      label: "Years Avg Experience",
+      color: colors.accent,
     },
     {
-      title: 'Proven Track Record',
-      description: 'Over 500 successful workshops delivered with 98% participant satisfaction and measurable skill improvement.',
-      icon: '📈',
-      metric: '98%',
-      label: 'Satisfaction Rate',
-      color: colors.primary
+      title: "Proven Track Record",
+      description:
+        "Over 500 successful workshops delivered with 98% participant satisfaction and measurable skill improvement.",
+      icon: "📈",
+      metric: "98%",
+      label: "Satisfaction Rate",
+      color: colors.primary,
     },
     {
-      title: 'Cutting-Edge Content',
-      description: 'Always current with the latest industry trends, tools, and best practices updated quarterly by our expert team.',
-      icon: '💡',
-      metric: '100%',
-      label: 'Current Content',
-      color: colors.blue
+      title: "Cutting-Edge Content",
+      description:
+        "Always current with the latest industry trends, tools, and best practices updated quarterly by our expert team.",
+      icon: "💡",
+      metric: "100%",
+      label: "Current Content",
+      color: colors.blue,
     },
     {
-      title: 'Interactive Learning',
-      description: 'Hands-on exercises, live demonstrations, group discussions, and real-world case studies for maximum engagement.',
-      icon: '🎯',
-      metric: '85%',
-      label: 'Active Participation',
-      color: colors.green
+      title: "Interactive Learning",
+      description:
+        "Hands-on exercises, live demonstrations, group discussions, and real-world case studies for maximum engagement.",
+      icon: "🎯",
+      metric: "85%",
+      label: "Active Participation",
+      color: colors.green,
     },
     {
-      title: 'Custom Solutions',
-      description: 'Every workshop is tailored to your specific needs, industry, and learning objectives for maximum relevance.',
-      icon: '🎨',
-      metric: '100%',
-      label: 'Customization',
-      color: colors.pink
+      title: "Custom Solutions",
+      description:
+        "Every workshop is tailored to your specific needs, industry, and learning objectives for maximum relevance.",
+      icon: "🎨",
+      metric: "100%",
+      label: "Customization",
+      color: colors.pink,
     },
     {
-      title: 'Ongoing Support',
-      description: 'Post-workshop resources, follow-up Q&A sessions, and continued access to learning materials for 60 days.',
-      icon: '🤝',
-      metric: '60',
-      label: 'Days Support',
-      color: colors.yellow
-    }
+      title: "Ongoing Support",
+      description:
+        "Post-workshop resources, follow-up Q&A sessions, and continued access to learning materials for 60 days.",
+      icon: "🤝",
+      metric: "60",
+      label: "Days Support",
+      color: colors.yellow,
+    },
   ];
 
   const validateForm = () => {
     const newErrors = {};
-    if (!formData.organizationName.trim()) newErrors.organizationName = 'Organization name is required';
-    if (!formData.contactName.trim()) newErrors.contactName = 'Contact name is required';
-    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) newErrors.email = 'Valid email is required';
-    if (!formData.phone.match(/^[\d\s\-+()]{10,}$/)) newErrors.phone = 'Valid phone number is required';
-    if (!formData.workshopType) newErrors.workshopType = 'Please select workshop type';
-    if (!formData.participantCount) newErrors.participantCount = 'Please specify participant count';
-    if (!formData.preferredFormat) newErrors.preferredFormat = 'Please select preferred format';
+    if (!formData.organizationName.trim()) newErrors.organizationName = "Organization name is required";
+    if (!formData.contactName.trim()) newErrors.contactName = "Contact name is required";
+    if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) newErrors.email = "Valid email is required";
+    if (!formData.phone.match(/^[\d\s\-+()]{10,}$/)) newErrors.phone = "Valid phone number is required";
+    if (!formData.workshopType) newErrors.workshopType = "Please select workshop type";
+    if (!formData.participantCount) newErrors.participantCount = "Please specify participant count";
+    if (!formData.preferredFormat) newErrors.preferredFormat = "Please select preferred format";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    errors[name] && setErrors(prev => ({ ...prev, [name]: '' }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    errors[name] && setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    setFormStatus('sending');
+    setFormStatus("sending");
     try {
-      const res = await fetch('https://formspree.io/f/xbdlzzly', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, type: 'Workshop Request' })
+      const res = await fetch("https://formspree.io/f/xbdlzzly", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, type: "Workshop Request" }),
       });
       if (res.ok) {
-        setFormStatus('success');
+        setFormStatus("success");
         setFormData({
-          organizationName: '', contactName: '', email: '', phone: '',
-          workshopType: '', participantCount: '', preferredFormat: '',
-          focusAreas: '', objectives: '', timeline: ''
+          organizationName: "",
+          contactName: "",
+          email: "",
+          phone: "",
+          workshopType: "",
+          participantCount: "",
+          preferredFormat: "",
+          focusAreas: "",
+          objectives: "",
+          timeline: "",
         });
-        setTimeout(() => setFormStatus(''), 5000);
-      } else setFormStatus('error');
-    } catch { setFormStatus('error'); }
+        setTimeout(() => setFormStatus(""), 5000);
+      } else setFormStatus("error");
+    } catch { setFormStatus("error"); }
   };
 
   useEffect(() => {
@@ -255,6 +306,20 @@ export default function WorkshopsMasterclasses() {
 
   return (
     <div className="min-h-screen bg-white overflow-hidden">
+      {/* Glassmorphism overlays and floating shapes */}
+      <div className="fixed top-[-120px] left-[-80px] w-[420px] h-[320px] bg-white/40 dark:bg-[#232b36]/60 rounded-3xl blur-3xl opacity-50 animate-float-rotate z-0 border border-white/30 shadow-2xl backdrop-blur-2xl pointer-events-none"></div>
+      <div className="fixed bottom-[-100px] right-[-100px] w-[380px] h-[260px] bg-gradient-to-br from-[#FF8C42]/30 to-[#00B8A9]/20 rounded-full blur-2xl opacity-40 animate-float-rotate-rev z-0 border border-[#FF8C42]/20 shadow-xl backdrop-blur-2xl pointer-events-none"></div>
+      <div className="fixed top-1/2 left-[-120px] w-[200px] h-[200px] bg-gradient-to-br from-[#4A90E2]/30 to-[#00B8A9]/10 rounded-full blur-2xl opacity-30 animate-float-medium z-0 border border-[#4A90E2]/20 shadow-lg backdrop-blur-2xl pointer-events-none"></div>
+      {/* Sparkle floating elements */}
+      <div className="absolute top-32 left-1/4 animate-sparkle z-30 text-3xl opacity-60 pointer-events-none">
+        ✨
+      </div>
+      <div className="absolute bottom-40 right-1/3 animate-sparkle-delay z-30 text-2xl opacity-50 pointer-events-none">
+        🌟
+      </div>
+      <div className="absolute top-1/2 right-20 animate-sparkle-delay2 z-30 text-4xl opacity-40 pointer-events-none">
+        💫
+      </div>
       <style>{`
         @keyframes float-wave {
           0%, 100% { transform: translateY(0) translateX(0); }
@@ -311,7 +376,13 @@ export default function WorkshopsMasterclasses() {
       `}</style>
 
       {/* Hero Section - Completely Redesigned */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0A1F1F 0%, #1A4D4D 50%, #2A6D6D 100%)' }}>
+      <section
+        className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(135deg, #0A1F1F 0%, #1A4D4D 50%, #2A6D6D 100%)",
+        }}
+      >
         {/* Animated Background Elements */}
         <div className="absolute inset-0 opacity-20">
           {[...Array(20)].map((_, i) => (
@@ -325,28 +396,35 @@ export default function WorkshopsMasterclasses() {
                 top: `${Math.random() * 100}%`,
                 left: `${Math.random() * 100}%`,
                 animation: `float-wave ${Math.random() * 6 + 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 2}s`
+                animationDelay: `${Math.random() * 2}s`,
               }}
             />
           ))}
         </div>
 
         {/* Spinning Gradient Orb */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full opacity-30 spin-slow"
-          style={{ background: `conic-gradient(from 0deg, ${colors.accent}, ${colors.primary}, ${colors.blue}, ${colors.accent})` }}
+        <div
+          className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full opacity-30 spin-slow"
+          style={{
+            background: `conic-gradient(from 0deg, ${colors.accent}, ${colors.primary}, ${colors.blue}, ${colors.accent})`,
+          }}
         />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center space-y-12">
             {/* Animated Badge */}
-            <div className="mt-20 inline-flex items-center gap-3 px-8 py-4 rounded-full backdrop-blur-md border-2 bounce-in"
-              style={{ 
-                background: 'rgba(255, 255, 255, 0.1)',
+            <div
+              className="mt-20 inline-flex items-center gap-3 px-8 py-4 rounded-full backdrop-blur-md border-2 bounce-in"
+              style={{
+                background: "rgba(255, 255, 255, 0.1)",
                 borderColor: colors.accent,
-                animationDelay: '0.2s'
-              }}>
+                animationDelay: "0.2s",
+              }}
+            >
               <span className="text-3xl">⚡</span>
-              <span className="text-white font-bold text-lg">Expert-Led Learning Experiences</span>
+              <span className="text-white font-bold text-lg">
+                Expert-Led Learning Experiences
+              </span>
             </div>
 
             {/* Main Headline with Animated Gradient */}
@@ -357,12 +435,13 @@ export default function WorkshopsMasterclasses() {
 
             {/* Subheadline */}
             <p className="text-2xl md:text-3xl text-white/90 max-w-3xl mx-auto leading-relaxed slide-in-right font-light">
-              World-class workshops and masterclasses that drive <span className="font-bold text-gradient">measurable results</span>
+              World-class workshops and masterclasses that drive
+              <span className="font-bold text-gradient">measurable results</span>
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8 bounce-in" style={{ animationDelay: '0.6s' }}>
-              <a href="#request" 
+              <a href="#request"
                 className="group relative px-10 py-6 rounded-full font-bold text-xl text-gray-900 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-110"
                 style={{ background: colors.accent }}>
                 <span className="relative z-10 flex items-center gap-3">
@@ -386,20 +465,52 @@ export default function WorkshopsMasterclasses() {
             {/* Floating Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-16 max-w-4xl mx-auto">
               {[
-                { value: 500, label: 'Workshops', icon: '🎯', color: colors.accent, delay: '0.8s' },
-                { value: 10000, label: 'Participants', icon: '👥', color: colors.primary, delay: '1s' },
-                { value: 98, label: 'Satisfaction', icon: '⭐', color: colors.blue, delay: '1.2s' },
-                { value: 50, label: 'Expert Trainers', icon: '🎓', color: colors.green, delay: '1.4s' }
+                {
+                  value: 500,
+                  label: "Workshops",
+                  icon: "🎯",
+                  color: colors.accent,
+                  delay: "0.8s",
+                },
+                {
+                  value: 10000,
+                  label: "Participants",
+                  icon: "👥",
+                  color: colors.primary,
+                  delay: "1s",
+                },
+                {
+                  value: 98,
+                  label: "Satisfaction",
+                  icon: "⭐",
+                  color: colors.blue,
+                  delay: "1.2s",
+                },
+                {
+                  value: 50,
+                  label: "Expert Trainers",
+                  icon: "🎓",
+                  color: colors.green,
+                  delay: "1.4s",
+                },
               ].map((stat, i) => (
-                <div key={i} 
+                <div
+                  key={i}
                   className="backdrop-blur-md rounded-2xl p-6 border border-white/20 hover-lift bounce-in"
-                  style={{ 
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    animationDelay: stat.delay
-                  }}>
+                  style={{
+                    background: "rgba(255, 255, 255, 0.1)",
+                    animationDelay: stat.delay,
+                  }}
+                >
                   <div className="text-4xl mb-2">{stat.icon}</div>
-                  <div className="text-4xl font-black mb-1" style={{ color: stat.color }}>
-                    <AnimatedCounter end={stat.value} suffix={i === 2 ? '%' : '+'} />
+                  <div
+                    className="text-4xl font-black mb-1"
+                    style={{ color: stat.color }}
+                  >
+                    <AnimatedCounter
+                      end={stat.value}
+                      suffix={i === 2 ? "%" : "+"}
+                    />
                   </div>
                   <div className="text-white/80 text-sm font-semibold">{stat.label}</div>
                 </div>
@@ -422,10 +533,13 @@ export default function WorkshopsMasterclasses() {
         <section className="py-32 px-4 sm:px-6 lg:px-8 relative">
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle, ${colors.accent} 1px, transparent 1px)`,
-              backgroundSize: '50px 50px'
-            }}></div>
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `radial-gradient(circle, ${colors.accent} 1px, transparent 1px)`,
+                backgroundSize: "50px 50px",
+              }}
+            ></div>
           </div>
 
           <div className="max-w-7xl mx-auto relative z-10">
@@ -442,15 +556,19 @@ export default function WorkshopsMasterclasses() {
 
             <div className="grid md:grid-cols-2 gap-8">
               {useCases.map((useCase, idx) => (
-                <div key={idx}
+                <div
+                  key={idx}
                   className="group relative p-10 rounded-3xl transition-all duration-700 hover-lift cursor-pointer overflow-hidden"
                   style={{
                     background: `linear-gradient(135deg, ${useCase.color}08 0%, white 100%)`,
-                    border: `3px solid ${useCase.color}30`
-                  }}>
+                    border: `3px solid ${useCase.color}30`,
+                  }}
+                >
                   {/* Morphing Background Shape */}
-                  <div className="absolute -top-20 -right-20 w-64 h-64 opacity-10 morph-shape transition-opacity duration-700 group-hover:opacity-20"
-                    style={{ background: useCase.color }}></div>
+                  <div
+                    className="absolute -top-20 -right-20 w-64 h-64 opacity-10 morph-shape transition-opacity duration-700 group-hover:opacity-20"
+                    style={{ background: useCase.color }}
+                  ></div>
 
                   <div className="relative z-10">
                     {/* Icon with Pulse */}
@@ -458,8 +576,10 @@ export default function WorkshopsMasterclasses() {
                       <div className="text-7xl transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">
                         {useCase.icon}
                       </div>
-                      <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 pulse-ring"
-                        style={{ background: useCase.color }}></div>
+                      <div
+                        className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 pulse-ring"
+                        style={{ background: useCase.color }}
+                      ></div>
                     </div>
 
                     <h3 className="text-3xl font-black mb-4 transition-colors duration-500"
@@ -480,13 +600,19 @@ export default function WorkshopsMasterclasses() {
                         </div>
                         <div className="text-sm text-gray-600 font-semibold">Workshops</div>
                       </div>
-                      <div className="w-px h-12" style={{ background: `${useCase.color}30` }}></div>
+                      <div
+                        className="w-px h-12"
+                        style={{ background: `${useCase.color}30` }}
+                      ></div>
                       <div>
                         <div className="text-3xl font-black" style={{ color: useCase.color }}>
                           {useCase.stats.students || useCase.stats.teams || useCase.stats.graduates || useCase.stats.members}
                         </div>
                         <div className="text-sm text-gray-600 font-semibold">
-                          {Object.keys(useCase.stats)[1].charAt(0).toUpperCase() + Object.keys(useCase.stats)[1].slice(1)}
+                          {Object.keys(useCase.stats)[1]
+                            .charAt(0)
+                            .toUpperCase() +
+                            Object.keys(useCase.stats)[1].slice(1)}
                         </div>
                       </div>
                     </div>
@@ -500,14 +626,22 @@ export default function WorkshopsMasterclasses() {
 
       {/* Delivery Formats - Interactive Carousel */}
       <AnimatedSection delay={100}>
-        <section id="formats" className="py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
-          style={{ background: `linear-gradient(135deg, ${colors.dark} 0%, ${colors.dark}DD 100%)` }}>
+        <section
+          id="formats"
+          className="py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+          style={{
+            background: `linear-gradient(135deg, ${colors.dark} 0%, ${colors.dark}DD 100%)`,
+          }}
+        >
           {/* Animated Grid Background */}
           <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `linear-gradient(${colors.accent} 2px, transparent 2px), linear-gradient(90deg, ${colors.accent} 2px, transparent 2px)`,
-              backgroundSize: '100px 100px'
-            }}></div>
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `linear-gradient(${colors.accent} 2px, transparent 2px), linear-gradient(90deg, ${colors.accent} 2px, transparent 2px)`,
+                backgroundSize: "100px 100px",
+              }}
+            ></div>
           </div>
 
           <div className="max-w-7xl mx-auto relative z-10">
@@ -527,15 +661,22 @@ export default function WorkshopsMasterclasses() {
                   key={idx}
                   onClick={() => setActiveFormat(idx)}
                   className={`px-8 py-4 rounded-full font-bold text-lg transition-all duration-500 ${
-                    activeFormat === idx 
-                      ? 'scale-110 shadow-2xl' 
-                      : 'opacity-60 hover:opacity-100'
+                    activeFormat === idx
+                      ? "scale-110 shadow-2xl"
+                      : "opacity-60 hover:opacity-100"
                   }`}
                   style={{
-                    background: activeFormat === idx ? format.color : 'rgba(255, 255, 255, 0.1)',
-                    color: activeFormat === idx ? 'white' : 'rgba(255, 255, 255, 0.8)',
-                    border: `2px solid ${activeFormat === idx ? format.color : 'transparent'}`
-                  }}>
+                    background:
+                      activeFormat === idx
+                        ? format.color
+                        : "rgba(255, 255, 255, 0.1)",
+                    color:
+                      activeFormat === idx
+                        ? "white"
+                        : "rgba(255, 255, 255, 0.8)",
+                    border: `2px solid ${activeFormat === idx ? format.color : "transparent"}`,
+                  }}
+                >
                   <span className="mr-2">{format.icon}</span>
                   {format.title}
                 </button>
@@ -548,15 +689,20 @@ export default function WorkshopsMasterclasses() {
                 <div
                   key={idx}
                   className={`transition-all duration-700 ${
-                    activeFormat === idx 
-                      ? 'opacity-100 relative' 
-                      : 'opacity-0 absolute inset-0 pointer-events-none'
-                  }`}>
+                    activeFormat === idx
+                      ? "opacity-100 relative"
+                      : "opacity-0 absolute inset-0 pointer-events-none"
+                  }`}
+                >
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     {/* Left - Visual */}
                     <div className="relative h-96 flex items-center justify-center">
-                      <div className="relative w-80 h-80 rounded-3xl morph-shape flex items-center justify-center shadow-2xl"
-                        style={{ background: `linear-gradient(135deg, ${format.color} 0%, ${format.color}CC 100%)` }}>
+                      <div
+                        className="relative w-80 h-80 rounded-3xl morph-shape flex items-center justify-center shadow-2xl"
+                        style={{
+                          background: `linear-gradient(135deg, ${format.color} 0%, ${format.color}CC 100%)`,
+                        }}
+                      >
                         <div className="text-9xl">{format.icon}</div>
                       </div>
                       {/* Orbiting Dots */}
@@ -568,9 +714,9 @@ export default function WorkshopsMasterclasses() {
                               className="absolute w-4 h-4 rounded-full"
                               style={{
                                 background: format.color,
-                                top: '50%',
-                                left: '50%',
-                                transform: `rotate(${deg}deg) translateY(-200px)`
+                                top: "50%",
+                                left: "50%",
+                                transform: `rotate(${deg}deg) translateY(-200px)`,
                               }}
                             />
                           ))}
@@ -590,10 +736,15 @@ export default function WorkshopsMasterclasses() {
                       {/* Features Grid */}
                       <div className="grid grid-cols-2 gap-4">
                         {format.features.map((feature, i) => (
-                          <div key={i} 
+                          <div
+                            key={i}
                             className="flex items-center gap-3 p-4 rounded-xl backdrop-blur-sm"
-                            style={{ background: 'rgba(255, 255, 255, 0.1)' }}>
-                            <div className="w-2 h-2 rounded-full" style={{ background: format.color }}></div>
+                            style={{ background: "rgba(255, 255, 255, 0.1)" }}
+                          >
+                            <div
+                              className="w-2 h-2 rounded-full"
+                              style={{ background: format.color }}
+                            ></div>
                             <span className="text-white/90 font-semibold">{feature}</span>
                           </div>
                         ))}
@@ -601,13 +752,23 @@ export default function WorkshopsMasterclasses() {
 
                       {/* Meta Info */}
                       <div className="flex items-center gap-8 pt-6">
-                        <div className="p-4 rounded-xl backdrop-blur-sm" style={{ background: 'rgba(255, 255, 255, 0.1)' }}>
+                        <div
+                          className="p-4 rounded-xl backdrop-blur-sm"
+                          style={{ background: "rgba(255, 255, 255, 0.1)" }}
+                        >
                           <div className="text-sm text-white/60 mb-1">Duration</div>
-                          <div className="text-xl font-bold" style={{ color: format.color }}>{format.duration}</div>
+                          <div className="text-xl font-bold" style={{ color: format.color }}>
+                            {format.duration}
+                          </div>
                         </div>
-                        <div className="p-4 rounded-xl backdrop-blur-sm" style={{ background: 'rgba(255, 255, 255, 0.1)' }}>
+                        <div
+                          className="p-4 rounded-xl backdrop-blur-sm"
+                          style={{ background: "rgba(255, 255, 255, 0.1)" }}
+                        >
                           <div className="text-sm text-white/60 mb-1">Ideal For</div>
-                          <div className="text-xl font-bold" style={{ color: format.color }}>{format.ideal}</div>
+                          <div className="text-xl font-bold" style={{ color: format.color }}>
+                            {format.ideal}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -621,8 +782,13 @@ export default function WorkshopsMasterclasses() {
 
       {/* Value Points - 3D Cards */}
       <AnimatedSection delay={100}>
-        <section className="py-32 px-4 sm:px-6 lg:px-8 relative"
-          style={{ background: 'linear-gradient(135deg, #FAFBFC 0%, #FFFFFF 50%, #F5F8FA 100%)' }}>
+        <section
+          className="py-32 px-4 sm:px-6 lg:px-8 relative"
+          style={{
+            background:
+              "linear-gradient(135deg, #FAFBFC 0%, #FFFFFF 50%, #F5F8FA 100%)",
+          }}
+        >
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-20">
               <h2 className="text-6xl md:text-7xl font-black mb-6">
@@ -637,14 +803,16 @@ export default function WorkshopsMasterclasses() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {valuePoints.map((point, idx) => (
-                <div key={idx}
+                <div
+                  key={idx}
                   className="group relative rounded-3xl overflow-hidden hover-lift cursor-pointer"
                   style={{
                     background: `linear-gradient(135deg, ${point.color}15 0%, ${point.color}05 100%)`,
                     border: `3px solid ${point.color}30`,
-                    transformStyle: 'preserve-3d',
-                    perspective: '1000px'
-                  }}>
+                    transformStyle: "preserve-3d",
+                    perspective: "1000px",
+                  }}
+                >
                   {/* 3D Tilt Effect Container */}
                   <div className="p-8 relative z-10">
                     {/* Icon & Metric Badge */}
@@ -652,8 +820,10 @@ export default function WorkshopsMasterclasses() {
                       <div className="text-6xl transform group-hover:scale-125 group-hover:-rotate-12 transition-all duration-500">
                         {point.icon}
                       </div>
-                      <div className="text-right p-4 rounded-2xl"
-                        style={{ background: `${point.color}20` }}>
+                      <div
+                        className="text-right p-4 rounded-2xl"
+                        style={{ background: `${point.color}20` }}
+                      >
                         <div className="text-4xl font-black" style={{ color: point.color }}>
                           {point.metric}
                         </div>
@@ -669,17 +839,23 @@ export default function WorkshopsMasterclasses() {
                     </p>
 
                     {/* Bottom Accent */}
-                    <div className="mt-8 h-2 rounded-full transform group-hover:scale-x-110 transition-transform duration-500"
-                      style={{ background: `linear-gradient(90deg, ${point.color} 0%, transparent 100%)` }}></div>
+                    <div
+                      className="mt-8 h-2 rounded-full transform group-hover:scale-x-110 transition-transform duration-500"
+                      style={{
+                        background: `linear-gradient(90deg, ${point.color} 0%, transparent 100%)`,
+                      }}
+                    ></div>
                   </div>
 
                   {/* Shine Effect on Hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                     style={{
                       background: `linear-gradient(135deg, transparent 0%, ${point.color}20 50%, transparent 100%)`,
-                      transform: 'translateX(-100%)',
-                      animation: 'shimmer 2s infinite'
-                    }}></div>
+                      transform: "translateX(-100%)",
+                      animation: "shimmer 2s infinite",
+                    }}
+                  ></div>
                 </div>
               ))}
             </div>
@@ -689,8 +865,13 @@ export default function WorkshopsMasterclasses() {
 
       {/* Request Form - Split Design */}
       <AnimatedSection delay={100}>
-        <section id="request" className="py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
-          style={{ background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.blue} 100%)` }}>
+        <section
+          id="request"
+          className="py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+          style={{
+            background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.blue} 100%)`,
+          }}
+        >
           {/* Floating Circles */}
           {[...Array(10)].map((_, i) => (
             <div
@@ -699,10 +880,10 @@ export default function WorkshopsMasterclasses() {
               style={{
                 width: `${Math.random() * 200 + 100}px`,
                 height: `${Math.random() * 200 + 100}px`,
-                background: 'white',
+                background: "white",
                 top: `${Math.random() * 100}%`,
                 left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`
+                animationDelay: `${Math.random() * 3}s`,
               }}
             />
           ))}
@@ -725,9 +906,9 @@ export default function WorkshopsMasterclasses() {
                 {/* Trust Indicators */}
                 <div className="space-y-4 pt-8">
                   {[
-                    { icon: '⚡', text: '24-hour response time' },
-                    { icon: '🎯', text: 'Custom-tailored content' },
-                    { icon: '✓', text: 'Satisfaction guaranteed' }
+                    { icon: "⚡", text: "24-hour response time" },
+                    { icon: "🎯", text: "Custom-tailored content" },
+                    { icon: "✓", text: "Satisfaction guaranteed" },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-4">
                       <div className="text-3xl">{item.icon}</div>
@@ -739,14 +920,18 @@ export default function WorkshopsMasterclasses() {
 
               {/* Right - Form */}
               <div className="lg:col-span-3">
-                <form onSubmit={handleSubmit} 
+                <form
+                  onSubmit={handleSubmit}
                   className="backdrop-blur-xl rounded-3xl p-10 shadow-2xl"
-                  style={{ background: 'rgba(255, 255, 255, 0.95)' }}>
+                  style={{ background: "rgba(255, 255, 255, 0.95)" }}
+                >
                   <div className="space-y-6">
                     {/* Row 1 */}
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Organization *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Organization *
+                        </label>
                         <input
                           type="text"
                           name="organizationName"
@@ -754,18 +939,22 @@ export default function WorkshopsMasterclasses() {
                           onChange={handleChange}
                           placeholder="Your Organization"
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.organizationName 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
+                            errors.organizationName
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
                           }`}
                         />
                         {errors.organizationName && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.organizationName}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.organizationName}
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Your Name *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Your Name *
+                        </label>
                         <input
                           type="text"
                           name="contactName"
@@ -773,13 +962,15 @@ export default function WorkshopsMasterclasses() {
                           onChange={handleChange}
                           placeholder="Full Name"
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.contactName 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
+                            errors.contactName
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
                           }`}
                         />
                         {errors.contactName && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.contactName}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.contactName}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -787,7 +978,9 @@ export default function WorkshopsMasterclasses() {
                     {/* Row 2 */}
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Email *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Email *
+                        </label>
                         <input
                           type="email"
                           name="email"
@@ -795,18 +988,22 @@ export default function WorkshopsMasterclasses() {
                           onChange={handleChange}
                           placeholder="your@email.com"
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.email 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
+                            errors.email
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
                           }`}
                         />
                         {errors.email && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.email}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.email}
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Phone *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Phone *
+                        </label>
                         <input
                           type="tel"
                           name="phone"
@@ -814,13 +1011,15 @@ export default function WorkshopsMasterclasses() {
                           onChange={handleChange}
                           placeholder="+1 (555) 123-4567"
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.phone 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
+                            errors.phone
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
                           }`}
                         />
                         {errors.phone && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.phone}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.phone}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -828,16 +1027,19 @@ export default function WorkshopsMasterclasses() {
                     {/* Row 3 */}
                     <div className="grid md:grid-cols-3 gap-6">
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Workshop Type *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Workshop Type *
+                        </label>
                         <select
                           name="workshopType"
                           value={formData.workshopType}
                           onChange={handleChange}
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.workshopType 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
-                          }`}>
+                            errors.workshopType
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
+                          }`}
+                        >
                           <option value="">Select type</option>
                           <option value="Career Development">Career Development</option>
                           <option value="Technical Skills">Technical Skills</option>
@@ -846,21 +1048,26 @@ export default function WorkshopsMasterclasses() {
                           <option value="Custom">Custom</option>
                         </select>
                         {errors.workshopType && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.workshopType}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.workshopType}
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Participants *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Participants *
+                        </label>
                         <select
                           name="participantCount"
                           value={formData.participantCount}
                           onChange={handleChange}
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.participantCount 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
-                          }`}>
+                            errors.participantCount
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
+                          }`}
+                        >
                           <option value="">Select count</option>
                           <option value="1-20">1-20</option>
                           <option value="20-50">20-50</option>
@@ -868,21 +1075,26 @@ export default function WorkshopsMasterclasses() {
                           <option value="100+">100+</option>
                         </select>
                         {errors.participantCount && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.participantCount}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.participantCount}
+                          </p>
                         )}
                       </div>
 
                       <div>
-                        <label className="block text-sm font-bold text-gray-900 mb-2">Format *</label>
+                        <label className="block text-sm font-bold text-gray-900 mb-2">
+                          Format *
+                        </label>
                         <select
                           name="preferredFormat"
                           value={formData.preferredFormat}
                           onChange={handleChange}
                           className={`w-full px-5 py-4 rounded-xl border-2 transition-all focus:outline-none focus:ring-4 ${
-                            errors.preferredFormat 
-                              ? 'border-red-500 focus:ring-red-200' 
-                              : 'border-gray-200 focus:border-primary-500 focus:ring-primary-200'
-                          }`}>
+                            errors.preferredFormat
+                              ? "border-red-500 focus:ring-red-200"
+                              : "border-gray-200 focus:border-primary-500 focus:ring-primary-200"
+                          }`}
+                        >
                           <option value="">Select format</option>
                           <option value="In-Person">In-Person</option>
                           <option value="Virtual">Virtual</option>
@@ -890,14 +1102,18 @@ export default function WorkshopsMasterclasses() {
                           <option value="Multi-Week">Multi-Week</option>
                         </select>
                         {errors.preferredFormat && (
-                          <p className="text-red-600 text-sm mt-2">⚠️ {errors.preferredFormat}</p>
+                          <p className="text-red-600 text-sm mt-2">
+                            ⚠️ {errors.preferredFormat}
+                          </p>
                         )}
                       </div>
                     </div>
 
                     {/* Row 4 */}
                     <div>
-                      <label className="block text-sm font-bold text-gray-900 mb-2">What are your goals?</label>
+                      <label className="block text-sm font-bold text-gray-900 mb-2">
+                        What are your goals?
+                      </label>
                       <textarea
                         name="objectives"
                         value={formData.objectives}
@@ -911,10 +1127,13 @@ export default function WorkshopsMasterclasses() {
                     {/* Submit */}
                     <button
                       type="submit"
-                      disabled={formStatus === 'sending'}
+                      disabled={formStatus === "sending"}
                       className="w-full py-5 rounded-xl font-bold text-xl text-white transition-all duration-500 hover:shadow-2xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-                      style={{ background: `linear-gradient(135deg, ${colors.accent} 0%, ${colors.pink} 100%)` }}>
-                      {formStatus === 'sending' ? (
+                      style={{
+                        background: `linear-gradient(135deg, ${colors.accent} 0%, ${colors.pink} 100%)`,
+                      }}
+                    >
+                      {formStatus === "sending" ? (
                         <span className="flex items-center justify-center gap-3">
                           <span className="animate-spin">⏳</span> Sending...
                         </span>
@@ -926,14 +1145,19 @@ export default function WorkshopsMasterclasses() {
                     </button>
 
                     {/* Status */}
-                    {formStatus === 'success' && (
-                      <div className="p-4 rounded-xl text-center font-bold flex items-center justify-center gap-3"
-                        style={{ background: `${colors.green}20`, color: colors.green }}>
+                    {formStatus === "success" && (
+                      <div
+                        className="p-4 rounded-xl text-center font-bold flex items-center justify-center gap-3"
+                        style={{
+                          background: `${colors.green}20`,
+                          color: colors.green,
+                        }}
+                      >
                         <span>✓</span> Request sent! We'll contact you within 24 hours.
                       </div>
                     )}
 
-                    {formStatus === 'error' && (
+                    {formStatus === "error" && (
                       <div className="p-4 rounded-xl text-center font-bold flex items-center justify-center gap-3 bg-red-100 text-red-800">
                         <span>⚠️</span> Error sending request. Please try again.
                       </div>
@@ -948,8 +1172,12 @@ export default function WorkshopsMasterclasses() {
 
       {/* Final CTA - Bold & Simple */}
       <AnimatedSection delay={100}>
-        <section className="py-32 px-4 text-center"
-          style={{ background: `linear-gradient(135deg, ${colors.dark} 0%, black 100%)` }}>
+        <section
+          className="py-32 px-4 text-center"
+          style={{
+            background: `linear-gradient(135deg, ${colors.dark} 0%, black 100%)`,
+          }}
+        >
           <div className="max-w-4xl mx-auto space-y-12">
             <h2 className="text-6xl md:text-7xl font-black text-white leading-tight">
               Ready to <span style={{ color: colors.accent }}>Level Up</span>
@@ -960,12 +1188,15 @@ export default function WorkshopsMasterclasses() {
               Join 500+ organizations that have transformed their teams with our workshops
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center pt-8">
-              <a href="#request"
+              <a
+                href="#request"
                 className="px-12 py-6 rounded-full font-bold text-2xl text-gray-900 transition-all duration-500 hover:scale-110 hover:shadow-2xl"
-                style={{ background: colors.accent }}>
+                style={{ background: colors.accent }}
+              >
                 Book Now
               </a>
-              <a href="mailto:workshops@company.com"
+              <a
+                href="mailto:workshops@company.com"
                 className="px-12 py-6 rounded-full font-bold text-2xl text-white border-2 backdrop-blur-sm transition-all duration-500 hover:scale-110 hover:bg-white"
                 style={{ borderColor: colors.primary }}
                 onMouseEnter={(e) => e.currentTarget.style.color = colors.primary}
