@@ -10,12 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< HEAD:app/package.json
     "@headlessui/react": "^2.2.9",
     "@react-spring/web": "^10.0.3",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "framer-motion": "^12.29.0",
     "gsap": "^3.14.2",
+=======
+    "axios": "^1.13.4",
+>>>>>>> a56b3fa3d8f11d29529920b60e38f521685ce81d:package.json
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
