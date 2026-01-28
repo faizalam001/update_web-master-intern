@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { AnimatedCounter } from "../components/AnimatedCounter";
+import { AnimatedCounter } from "../../components/AnimatedCounter";
 
 // Animated Section wrapper
 const AnimatedSection = ({ children, delay = 0, className = "" }) => {
