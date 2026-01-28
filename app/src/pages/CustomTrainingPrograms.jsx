@@ -271,7 +271,7 @@ export default function App() {
       `}</style>
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-20 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50">
+      <section className="relative pt-40 pb-20 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50">
         {/* Animated Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-teal-500 blur-3xl opacity-20 animate-pulse floating"></div>

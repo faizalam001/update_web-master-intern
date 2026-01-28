@@ -287,7 +287,7 @@ export default function CareerMentorshipPage() {
       `}</style>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f0f9f9 50%, #fff5f0 100%)' }}>
+      <section className="relative min-h-screen pt-40 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f0f9f9 50%, #fff5f0 100%)' }}>
         <div className="absolute top-20 right-20 w-96 h-96 rounded-full opacity-20 blur-3xl blob-animation" style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)' }}></div>
         <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-20 blur-3xl blob-animation" style={{ background: 'radial-gradient(circle, #00B8A9 0%, transparent 70%)', animationDelay: '2s' }}></div>
 

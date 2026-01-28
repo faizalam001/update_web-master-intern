@@ -120,7 +120,7 @@ export default function InternsPage() {
       `}</style>
       <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0A2A2A 0%, #1A4D4D 40%, #00B8A9 80%, #1A4D4D 100%)' }}>
+      <section className="relative pt-40 pb-20 overflow-hidden" style={{ background: 'linear-gradient(135deg, #0A2A2A 0%, #1A4D4D 40%, #00B8A9 80%, #1A4D4D 100%)' }}>
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 25% 25%, rgba(0,184,169,0.3) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(255,140,66,0.3) 0%, transparent 50%)' }}></div>
           <div className="absolute top-0 right-0 w-[900px] h-[900px] rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)', filter: 'blur(130px)', animation: 'pulse 10s ease-in-out infinite' }}></div>

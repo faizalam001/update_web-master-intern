@@ -5,7 +5,7 @@ import { HowItWorks } from '../components/HowItWorks';
 import { Benefits } from '../components/Benefits';
 import { Experience } from '../components/Experience';
 import { About } from '../components/About';
-import { Contact } from '../components/Contact';
+import { EnhancedContact } from '../components/EnhancedContact';
 import Partners from '../components/Partners';
 
 // Animated wrapper component with reversible animation
@@ -101,7 +101,7 @@ export default function HomePage() {
       </AnimatedSection>
       
       <AnimatedSection delay={100}>
-        <Contact />
+        <EnhancedContact />
       </AnimatedSection>
     </>
   );

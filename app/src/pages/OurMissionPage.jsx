@@ -1,4 +1,32 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useState, useEffect } from 'react';
+
+// Animated counter component
+const AnimatedCounter = ({ target, duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+  const [ref, inView] = useInView({ triggerOnce: true });
+
+  useEffect(() => {
+    if (inView) {
+      const increment = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          setCount(target);
+          clearInterval(timer);
+        } else {
+          setCount(Math.floor(current));
+        }
+      }, 16);
+      return () => clearInterval(timer);
+    }
+  }, [inView, target, duration]);
+
+  return <span ref={ref}>{count}</span>;
+};
 
 export default function OurMissionPage() {
   const stats = [
@@ -39,37 +67,92 @@ export default function OurMissionPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <div className="relative overflow-hidden py-32" style={{ background: 'linear-gradient(135deg, #0A2A2A 0%, #1A4D4D 40%, #00B8A9 80%, #1A4D4D 100%)' }}>
+      <motion.div 
+        className="relative overflow-hidden pt-40 pb-20" 
+        style={{ background: 'linear-gradient(135deg, #0A2A2A 0%, #1A4D4D 40%, #00B8A9 80%, #1A4D4D 100%)' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[900px] h-[900px] rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)', filter: 'blur(120px)', animation: 'pulse 10s ease-in-out infinite' }}></div>
-          <div className="absolute bottom-0 left-0 w-[900px] h-[900px] rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #00B8A9 0%, transparent 70%)', filter: 'blur(120px)', animation: 'pulse 10s ease-in-out infinite 5s' }}></div>
-          <div className="absolute top-1/3 left-1/3 w-[700px] h-[700px] rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #FFB88C 0%, transparent 70%)', filter: 'blur(100px)', animation: 'pulse 8s ease-in-out infinite 3s' }}></div>
+          <motion.div 
+            className="absolute top-0 right-0 w-[900px] h-[900px] rounded-full opacity-25" 
+            style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)', filter: 'blur(120px)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div 
+            className="absolute bottom-0 left-0 w-[900px] h-[900px] rounded-full opacity-25" 
+            style={{ background: 'radial-gradient(circle, #00B8A9 0%, transparent 70%)', filter: 'blur(120px)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+          />
+          <motion.div 
+            className="absolute top-1/3 left-1/3 w-[700px] h-[700px] rounded-full opacity-15" 
+            style={{ background: 'radial-gradient(circle, #FFB88C 0%, transparent 70%)', filter: 'blur(100px)' }}
+            animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.3, 0.15] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+          />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 backdrop-blur-xl" style={{ background: 'rgba(255, 255, 255, 0.2)', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <motion.div 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 backdrop-blur-xl" 
+            style={{ background: 'rgba(255, 255, 255, 0.2)', border: '1px solid rgba(255, 255, 255, 0.3)' }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <motion.svg 
+              className="w-5 h-5 text-white" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+              animate={{ rotate: [0, 360] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+            </motion.svg>
             <span className="text-sm font-semibold text-white">OUR MISSION</span>
-          </div>
+          </motion.div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 leading-tight text-white">
-            Create a World Where <span style={{ background: 'linear-gradient(135deg, #FF8C42 0%, #FFB88C 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Guaranteed Internships</span> Are Accessible to All
-          </h1>
+          <motion.h1 
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 leading-tight text-white"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4 }}
+          >
+            Create a World Where <motion.span 
+              style={{ background: 'linear-gradient(135deg, #FF8C42 0%, #FFB88C 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+              animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
+              transition={{ duration: 5, repeat: Infinity }}
+            >Guaranteed Internships</motion.span> Are Accessible to All
+          </motion.h1>
           
-          <p className="text-lg md:text-xl mb-10 text-white/80 max-w-3xl mx-auto">
+          <motion.p 
+            className="text-lg md:text-xl mb-10 text-white/80 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6 }}
+          >
             It's a classic dilemma: To get a job, you need experience. But to gain experience, you need a job. We have found a way to break this vicious cycle.
-          </p>
+          </motion.p>
 
-          <Link to="/about/team" className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-105 text-white" style={{ backgroundColor: '#FF8C42', boxShadow: '0 10px 30px rgba(255, 140, 66, 0.3)' }}>
-            <span>Meet Our Team</span>
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </Link>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            whileHover={{ scale: 1.05 }}
+          >
+            <Link to="/about/team" className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-105 text-white" style={{ backgroundColor: '#FF8C42', boxShadow: '0 10px 30px rgba(255, 140, 66, 0.3)' }}>
+              <span>Meet Our Team</span>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* The Problem Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">

@@ -91,7 +91,7 @@ export default function IndustryInternship() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section - Creative Design with Diagonal Split */}
-      <section className="relative pt-20 pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative pt-40 pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           {/* Animated background grid pattern */}
           <div className="absolute inset-0" style={{

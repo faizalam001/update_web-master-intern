@@ -1,4 +1,32 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useState, useEffect } from 'react';
+
+// Animated counter component
+const AnimatedCounter = ({ target, duration = 2000, suffix = '' }) => {
+  const [count, setCount] = useState(0);
+  const [ref, inView] = useInView({ triggerOnce: true });
+
+  useEffect(() => {
+    if (inView) {
+      const increment = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          setCount(target);
+          clearInterval(timer);
+        } else {
+          setCount(Math.floor(current));
+        }
+      }, 16);
+      return () => clearInterval(timer);
+    }
+  }, [inView, target, duration]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+};
 
 export default function OurTeamPage() {
   const teamStats = [
@@ -45,30 +73,74 @@ export default function OurTeamPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <div className="relative overflow-hidden py-32" style={{ background: 'linear-gradient(135deg, #1A4D4D 0%, #00B8A9 50%, #1A4D4D 100%)' }}>
+      <motion.div 
+        className="relative overflow-hidden pt-40 pb-20" 
+        style={{ background: 'linear-gradient(135deg, #1A4D4D 0%, #00B8A9 50%, #1A4D4D 100%)' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[900px] h-[900px] rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)', filter: 'blur(130px)', animation: 'pulse 9s ease-in-out infinite' }}></div>
-          <div className="absolute bottom-0 left-0 w-[900px] h-[900px] rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #FFFFFF 0%, transparent 70%)', filter: 'blur(130px)', animation: 'pulse 9s ease-in-out infinite 4.5s' }}></div>
-          <div className="absolute top-1/2 left-1/2 w-[700px] h-[700px] rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #00B8A9 0%, transparent 70%)', filter: 'blur(110px)', transform: 'translate(-50%, -50%)', animation: 'pulse 7s ease-in-out infinite 2s' }}></div>
+          <motion.div 
+            className="absolute top-0 right-0 w-[900px] h-[900px] rounded-full opacity-25" 
+            style={{ background: 'radial-gradient(circle, #FF8C42 0%, transparent 70%)', filter: 'blur(130px)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div 
+            className="absolute bottom-0 left-0 w-[900px] h-[900px] rounded-full opacity-25" 
+            style={{ background: 'radial-gradient(circle, #FFFFFF 0%, transparent 70%)', filter: 'blur(130px)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.4, 0.25] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 4.5 }}
+          />
+          <motion.div 
+            className="absolute top-1/2 left-1/2 w-[700px] h-[700px] rounded-full opacity-20" 
+            style={{ background: 'radial-gradient(circle, #00B8A9 0%, transparent 70%)', filter: 'blur(110px)', transform: 'translate(-50%, -50%)' }}
+            animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.35, 0.2] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 backdrop-blur-xl" style={{ background: 'rgba(255, 255, 255, 0.2)', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <motion.div 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 backdrop-blur-xl" 
+            style={{ background: 'rgba(255, 255, 255, 0.2)', border: '1px solid rgba(255, 255, 255, 0.3)' }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <motion.svg 
+              className="w-5 h-5 text-white" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+              animate={{ rotate: [0, 360] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
+            </motion.svg>
             <span className="text-sm font-semibold text-white">OUR TEAM</span>
-          </div>
+          </motion.div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 leading-tight text-white">
+          <motion.h1 
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 leading-tight text-white"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4 }}
+          >
             Our Team
-          </h1>
+          </motion.h1>
           
-          <p className="text-lg md:text-xl mb-10 text-white/80 max-w-3xl mx-auto">
+          <motion.p 
+            className="text-lg md:text-xl mb-10 text-white/80 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.6 }}
+          >
             Our team is composed of remote workers who are experts in their fields, no matter where they call home
-          </p>
+          </motion.p>
         </div>
-      </div>
+      </motion.div>
 
       {/* Remote-First Philosophy */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">

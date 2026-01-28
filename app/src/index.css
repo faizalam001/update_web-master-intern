@@ -1,5 +1,375 @@
 @import "tailwindcss";
 
+/* ============================================
+   COMPREHENSIVE DARK MODE FIX - 100% COVERAGE
+   ============================================ */
+
+/* Base dark mode styles */
+.dark {
+  background-color: #0F172A !important;
+  color: #F1F5F9 !important;
+}
+
+.dark body {
+  background-color: #0F172A !important;
+  color: #F1F5F9 !important;
+}
+
+/* ============================================
+   TEXT COLOR FIXES - Make all text visible
+   ============================================ */
+
+/* Enhanced headings with stronger visual effects */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #FFFFFF !important; /* Pure white for headings */
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.5), 0 0 4px rgba(255, 255, 255, 0.2) !important; /* Stronger glow */
+  font-weight: 600 !important; /* Slightly bolder */
+}
+
+/* Enhanced paragraphs and body text */
+.dark p,
+.dark span,
+.dark div,
+.dark section,
+.dark article,
+.dark li,
+.dark td,
+.dark th,
+.dark label {
+  color: #F8FAFC !important; /* Even brighter */
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.4), 0 0 2px rgba(255, 255, 255, 0.15) !important; /* Enhanced glow */
+}
+
+/* Enhanced links - but preserve navbar brand colors */
+.dark a:not([class*="text-white"]):not([class*="text-teal"]):not([class*="text-orange"]) {
+  color: #FFFFFF !important; /* Pure white for links */
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 4px rgba(255, 255, 255, 0.3) !important; /* Strong glow */
+  text-decoration: underline !important;
+  text-decoration-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Preserve navbar brand text colors - CRITICAL FIX */
+.dark .text-white.font-bold,
+.dark .text-white.text-lg,
+.dark [class*="font-bold"][class*="text-white"],
+.dark [class*="text-lg"][class*="text-white"] {
+  color: #00B8A9 !important; /* Original teal color for PraktikaX */
+  text-shadow: none !important; /* Remove white glow */
+}
+
+/* Special rule for navbar PraktikaX - HIGHEST PRIORITY */
+.dark a[href="/"] .text-white,
+.dark a[href*="PraktikaX"],
+.dark a[href="/"] span.text-white,
+.dark .nav a .text-white.font-bold,
+.dark .nav a .text-white.text-lg {
+  color: #00B8A9 !important; /* Original teal color */
+  text-shadow: none !important;
+}
+
+/* Fix Tailwind gray text classes - MAXIMUM VISIBILITY */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600 {
+  color: #F1F5F9 !important; /* Maximum brightness */
+}
+
+.dark .text-gray-500 {
+  color: #E2E8F0 !important; /* Very bright */
+}
+
+.dark .text-gray-400,
+.dark .text-gray-300 {
+  color: #CBD5E1 !important; /* Bright */
+}
+
+.dark .text-gray-200,
+.dark .text-gray-100 {
+  color: #94A3B8 !important; /* Medium for subtle text */
+}
+
+/* Fix inline styles with dark colors - ULTRA COMPREHENSIVE */
+.dark [style*="color"],
+.dark [style*="color:"] {
+  /* JavaScript will handle most inline styles, but CSS as backup */
+}
+
+/* Specific dark color overrides - PRIORITY FOR rgb(26, 77, 77) and #1A4D4D */
+.dark [style*="color: rgb(26, 77, 77)"],
+.dark [style*="color:rgb(26, 77, 77)"],
+.dark [style*="color: rgb(26,77,77)"],
+.dark [style*="color:rgb(26,77,77)"],
+.dark [style*="color: #1A4D4D"],
+.dark [style*="color:#1A4D4D"],
+.dark [style*="color: #1a4d4d"],
+.dark [style*="color:#1a4d4d"],
+.dark h2[style*="#1A4D4D"],
+.dark h3[style*="#1A4D4D"],
+.dark p[style*="#2D2D2D"],
+.dark [style*="color: '#1A4D4D'"],
+.dark [style*="color: rgb(45, 45, 45)"],
+.dark [style*="color: #2D2D2D"],
+.dark [style*="color: rgb(45,45,45)"],
+.dark [style*="color: #2d2d2d"],
+.dark [style*="color: #000000"],
+.dark [style*="color: #000"],
+.dark [style*="color: rgb(0, 0, 0)"],
+.dark [style*="color: rgb(0,0,0)"],
+.dark [style*="color: #374151"],
+.dark [style*="color: rgb(55, 65, 81)"],
+.dark [style*="color: rgb(55,65,81)"],
+.dark [style*="color: #1F2937"],
+.dark [style*="color: rgb(31, 41, 55)"],
+.dark [style*="color: rgb(31,41,55)"],
+.dark [style*="color: #111827"],
+.dark [style*="color: rgb(17, 24, 39)"],
+.dark [style*="color: rgb(17,24,39)"],
+.dark [style*="color: '#1A4D4D'"],
+.dark [style*="color: '#2D2D2D'"],
+.dark [style*="color: '#000000'"],
+.dark [style*="color: '#374151'"],
+.dark [style*="color:#2D2D2D"],
+.dark [style*="color:#1A4D4D"],
+.dark [style*="color:#000000"],
+.dark [style*="color:#000"],
+.dark [style*="color:#374151"],
+.dark [style*="color:#1F2937"],
+.dark [style*="color:#111827"],
+.dark [style*="color: #0A2A2A"],
+.dark [style*="color: rgb(10, 42, 42)"],
+.dark [style*="color: rgb(10,42,42)"] {
+  color: #F1F5F9 !important; /* Much lighter for better readability */
+}
+
+/* Preserve important colors */
+.dark .text-transparent {
+  color: transparent !important;
+}
+
+.dark .text-white {
+  color: #FFFFFF !important;
+}
+
+/* Preserve PraktikaX brand color in both modes */
+.dark .text-teal,
+.dark [style*="color: rgb(0, 184, 169)"],
+.dark [style*="color: #00B8A9"],
+.dark [style*="color: #00b8a9"],
+.dark .text-cyan {
+  color: #00B8A9 !important; /* Original teal color preserved */
+}
+
+/* Preserve orange brand color in both modes */
+.dark [style*="color: rgb(255, 140, 66)"],
+.dark [style*="color: #FF8C42"],
+.dark [style*="color: #ff8c42"],
+.dark .text-orange {
+  color: #FF8C42 !important; /* Original orange color preserved */
+}
+
+/* Special rule for PraktikaX brand text - preserve original color */
+.dark *[class*="PraktikaX"],
+.dark [data-name*="PraktikaX"],
+.dark [id*="PraktikaX"],
+.dark span:contains("PraktikaX"),
+.dark div:contains("PraktikaX"),
+.dark a:contains("PraktikaX") {
+  color: #00B8A9 !important; /* Original teal color */
+}
+
+.dark div:contains("PraktikaX"),
+.dark a:contains("PraktikaX") {
+  color: #00B8A9 !important; /* Original teal color */
+}
+
+/* TARGET SPECIFIC INLINE STYLES - SIMPLE FIX */
+.dark [style*="color: '#34D399'"],
+.dark [style*="color: #34D399"],
+.dark h2[style*="color: '#34D399'"],
+.dark h2[style*="color: #34D399"],
+.dark .text-3xl[style*="color: '#34D399'"],
+.dark .text-5xl[style*="color: '#34D399'"],
+.dark .text-6xl[style*="color: '#34D399'"],
+.dark .font-bold[style*="color: '#34D399'"] {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 1) !important;
+}
+
+.dark [style*="color: '#6EE7B7'"],
+.dark [style*="color: #6EE7B7"],
+.dark p[style*="color: '#6EE7B7'"],
+.dark p[style*="color: #6EE7B7"],
+.dark .text-lg[style*="color: '#6EE7B7'"],
+.dark .text-xl[style*="color: '#6EE7B7'"],
+.dark .text-2xl[style*="color: '#6EE7B7'"],
+.dark .font-light[style*="color: '#6EE7B7'"] {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 1) !important;
+}
+
+/* FORCE WHITE TEXT FOR SPECIAL ELEMENTS - HIGHEST PRIORITY */
+.dark [style*="color: #2D2D2D"],
+.dark p[style*="color: #2D2D2D"],
+.dark .text-lg[style*="color: #2D2D2D"],
+.dark .text-xl[style*="color: #2D2D2D"],
+.dark .text-2xl[style*="color: #2D2D2D"],
+.dark h2[style*="color: #2D2D2D"],
+.dark h3[style*="color: #2D2D2D"],
+.dark div[style*="color: #2D2D2D"],
+.dark span[style*="color: #2D2D2D"] {
+  color: #FFFFFF !important; /* Pure white for maximum visibility */
+  text-shadow: 0 0 5px rgba(255, 255, 255, 1), 0 0 10px rgba(255, 255, 255, 0.8) !important; /* Extra strong white glow */
+  background: rgba(255, 255, 255, 0.2) !important; /* Stronger background for contrast */
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Also target all paragraphs with inline styles */
+.dark p[style*="color:"] {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 1), 0 0 10px rgba(255, 255, 255, 0.8) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.dark [style*="color: rgb(255, 140, 66)"],
+.dark [style*="color: #FF8C42"],
+.dark [style*="color: #ff8c42"],
+.dark .text-orange {
+  color: #FB923C !important;
+}
+
+/* Preserve gradient text */
+.dark .bg-gradient-to-r,
+.dark [style*="background: linear-gradient"],
+.dark [style*="background-image: linear-gradient"] {
+  background-image: var(--tw-gradient-stops) !important;
+}
+
+/* Preserve PraktikaX gradient text in navbar - HIGHEST SPECIFICITY */
+html.dark body nav a[href="/"].bg-gradient-to-r.from-teal-600.to-orange-500,
+html.dark body nav a[href="/"].bg-gradient-to-r[from-teal-600][to-orange-500],
+html.dark body nav a[href="/"][class*="from-teal-600"][class*="to-orange-500"],
+html.dark body nav a[href="/"].text-transparent.bg-gradient-to-r,
+html.dark body nav a[href="/"] {
+  background-image: linear-gradient(to right, #0D9488, #F97316) !important; /* Exact teal-600 to orange-500 */
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* Also preserve mobile menu PraktikaX - HIGHEST SPECIFICITY */
+html.dark body h2.bg-gradient-to-r.from-teal-600.to-orange-500,
+html.dark body h2[class*="from-teal-600"][class*="to-orange-500"] {
+  background-image: linear-gradient(to right, #0D9488, #F97316) !important; /* Exact teal-600 to orange-500 */
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* ============================================
+   BACKGROUND COLOR FIXES
+   ============================================ */
+
+.dark .bg-white {
+  background-color: #1E293B !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #0F172A !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #1E293B !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #334155 !important;
+}
+
+/* Fix inline white backgrounds */
+.dark [style*="background-color: #FFFFFF"],
+.dark [style*="background-color: #ffffff"],
+.dark [style*="background-color: rgb(255, 255, 255)"],
+.dark [style*="background: #FFFFFF"],
+.dark [style*="background: #ffffff"],
+.dark [style*="background: rgb(255, 255, 255)"] {
+  background-color: #1E293B !important;
+}
+
+/* Fix gradient backgrounds that use white */
+.dark [style*="background: linear-gradient"][style*="#FFFFFF"],
+.dark [style*="background: linear-gradient"][style*="white"] {
+  background: linear-gradient(var(--tw-gradient-stops)) !important;
+}
+
+/* ============================================
+   BORDER COLOR FIXES
+   ============================================ */
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: #475569 !important;
+}
+
+.dark [style*="border-color: #FFFFFF"],
+.dark [style*="border-color: #ffffff"],
+.dark [style*="border: "][style*="#FFFFFF"] {
+  border-color: #475569 !important;
+}
+
+/* ============================================
+   INPUT AND FORM ELEMENTS
+   ============================================ */
+
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  background-color: #1E293B !important;
+  color: #F1F5F9 !important;
+  border-color: #475569 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* ============================================
+   SPECIAL CASES - Preserve gradients and special effects
+   ============================================ */
+
+/* Don't override elements with gradient text - preserve as is */
+
+/* SVG elements - don't force color */
+.dark svg {
+  /* Keep original colors */
+}
+
+/* ============================================
+   SCROLLBAR IN DARK MODE
+   ============================================ */
+
+.dark ::-webkit-scrollbar-track {
+  background: #1E293B !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00B8A9 0%, #FF8C42 100%) !important;
+}
+
 /* Modern Animations */
 @keyframes pulse {
   0%, 100% {
@@ -384,4 +754,112 @@ html {
 .counter-digit {
   display: inline-block;
   animation: countUp 0.8s ease-out;
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS IMPROVEMENTS
+   ============================================ */
+
+/* Mobile-specific fixes */
+@media (max-width: 640px) {
+  /* Improve text readability on mobile */
+  body {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+  
+  /* Mobile navigation improvements */
+  .fixed.top-0 {
+    padding-top: env(safe-area-inset-top) !important;
+  }
+  
+  /* Mobile button improvements */
+  button, .btn-primary, .btn-secondary {
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  
+  /* Mobile image improvements */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Mobile grid improvements */
+  .grid {
+    gap: 1rem !important;
+  }
+  
+  /* Mobile text improvements */
+  h1 { font-size: 2rem !important; }
+  h2 { font-size: 1.75rem !important; }
+  h3 { font-size: 1.5rem !important; }
+  
+  /* Mobile spacing improvements */
+  .py-20 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+  .py-32 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+  .pt-32 { padding-top: 4rem !important; }
+  .pb-24 { padding-bottom: 3rem !important; }
+}
+
+/* Tablet improvements */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid {
+    gap: 1.5rem !important;
+  }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+  button, a, .btn-primary, .btn-secondary {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+}
+
+/* iOS Safari fixes */
+@supports (-webkit-touch-callout: none) {
+  .fixed {
+    -webkit-transform: translateZ(0) !important;
+  }
+}
+
+/* Android Chrome fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: .001dpcm) {
+  select, textarea, input[type="text"] {
+    font-size: 16px !important;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES FOR MOBILE
+   ============================================ */
+
+.mobile-scroll-smooth {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.mobile-touch-friendly {
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.mobile-text-readable {
+  font-size: clamp(1rem, 4vw, 1.125rem) !important;
+  line-height: 1.6 !important;
+}
+
+/* ============================================
+   DARK MODE MOBILE FIXES
+   ============================================ */
+
+@media (max-width: 640px) {
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  .dark p, .dark span, .dark div {
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.3) !important;
+  }
 }

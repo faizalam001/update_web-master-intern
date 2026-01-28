@@ -88,7 +88,7 @@ export default function CoHostedPrograms() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section - Modern Split Design */}
-      <section className="relative min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative min-h-screen pt-40 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <style>{`
           @keyframes float-slow {
             0%, 100% { transform: translateY(0px); }

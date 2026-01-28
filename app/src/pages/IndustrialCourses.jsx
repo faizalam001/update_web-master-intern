@@ -86,7 +86,7 @@ export default function IndustrialCourses() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section – Completely new industrial-themed design with layered rotating machinery animation */}
-      <section className="relative min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative min-h-screen pt-40 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <style>{`
           @keyframes pulse-glow {
             0%, 100% { box-shadow: 0 0 20px rgba(255,140,66,0.4); }
